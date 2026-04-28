@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Visarg",
+    "role": "MCP Specialist",
+    "description": "Visarg handles all MCP related issues including MCP server configuration, MCP integration debugging, MCP protocol troubleshooting, MCP tool registry, MCP gateway problems, and model context protocol connections."
+  },
+  {
+    "name": "Avanish",
+    "role": "Solution Architect",
+    "description": "Avanish handles all deployment and infrastructure issues including cloud deployments, CI/CD pipelines, Docker, Kubernetes, scaling, load balancing, environment configuration, architecture reviews, DNS, SSL, networking, and DevOps."
+  },
+  {
+    "name": "Ayush",
+    "role": "CTO",
+    "description": "Ayush is the CTO and handles engineering escalations, critical engineering decisions, cross-team conflicts, technical strategy, high-severity production incidents, and is the final authority on engineering matters."
+  }
+]

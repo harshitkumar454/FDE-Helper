@@ -1,0 +1,531 @@
+/*
+ * ============================================================
+ *  PORTKEY DESIGN SYSTEM — Theme Reference
+ * ============================================================
+ *  Paste this into any AI tool and ask it to "apply the Portkey
+ *  theme" to your app. Everything below is extracted from the
+ *  production Portkey dashboard (luna).
+ *
+ *  Stack: Tailwind CSS 3 · Inter + DM Mono · class-based dark mode
+ * ============================================================
+ */
+
+/* ── Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --text-2xs:   0.5rem;   /* 8px  */
+  --text-2-5xs: 10px;
+  --text-3xs:   11px;
+  --text-2sm:   13px;
+  --text-xs:    0.75rem;  /* 12px — dense UI default */
+  --text-sm:    0.875rem; /* 14px — body / controls */
+  --text-base:  1rem;     /* 16px */
+  --text-base-1: 18px;
+  --text-lg:    1.125rem; /* 18px */
+  --text-xl:    1.25rem;  /* 20px */
+  --text-2xl:   1.5rem;   /* 24px */
+  --text-2-3xl: 26px;
+  --text-2-5xl: 28px;
+  --text-3xl:   1.875rem; /* 30px */
+  --text-3-1xl: 32px;
+
+  /* ── Accent / Brand ──────────────────────────────────────── */
+  --color-accent:       #0891B2; /* cyan-600 — THE Portkey accent */
+  --color-accent-hover: #0E7490; /* cyan-700 */
+  --color-accent-light: #EDF4F5; /* portkey-cyan-25 */
+  --color-accent-bg:    #F0F9FA; /* portkey-cyan-75 */
+  --color-accent-dark:  #083344; /* portkey-cyan-950 */
+  --color-accent-mid:   #52B3D0; /* portkey-cyan-50 */
+  --color-accent-tint:  #E1F1F5; /* portkey-cyan-650 */
+
+  /* ── Portkey Core Palette (dark surfaces) ────────────────── */
+  --portkey-DEFAULT:  #0B1019;
+  --portkey-50:       #0B101A;
+  --portkey-100:      #121923;
+  --portkey-200:      #151C28;
+  --portkey-400:      #191C26;
+  --portkey-500:      #212733;
+  --portkey-600:      #252E3D;
+  --portkey-700:      #2B394D;
+  --portkey-775:      #252D3C;
+  --portkey-800:      rgba(255,255,255,0.06);
+  --portkey-900:      #303844;
+  --portkey-1000:     #D1D5DB;
+  --portkey-1100:     rgba(22, 27, 36, 0.75);
+  --portkey-1200:     #CACBCD;
+  --portkey-1300:     #96969A;
+  --portkey-1400:     #12131A;
+  --portkey-1500:     #1E232E;
+  --portkey-1600:     #212530;
+
+  /* ── Portkey Gray ────────────────────────────────────────── */
+  --portkey-gray-50:  #F9FAFB;
+  --portkey-gray-75:  #F6F7F8;
+  --portkey-gray-90:  #D8DBE3;
+  --portkey-gray-110: #A4A6AC;
+  --portkey-gray-150: #EBEDF0;
+  --portkey-gray-250: #E1E5E8;
+  --portkey-gray-350: #B5BAC3;
+  --portkey-gray-400: #9CA3AF;
+  --portkey-gray-725: #2B3340;
+  --portkey-gray-750: #252E3C;
+  --portkey-gray-800: #A4A6AC;
+  --portkey-gray-825: #212833;
+  --portkey-gray-850: #1D242F;
+  --portkey-gray-900: #242C37;
+  --portkey-gray-950: #191C26;
+  --portkey-gray-960: #171A24;
+
+  /* ── Portkey Light (light-mode surfaces) ─────────────────── */
+  --portkey-light-25:  #F3F4F6;
+  --portkey-light-50:  #DDE0E4;
+  --portkey-light-100: #EDF2F2;
+  --portkey-light-150: #E5E7EB;
+  --portkey-light-250: #EEEFF2;
+  --portkey-light-350: #E4E6EA;
+  --portkey-light-450: #F8F9FA;
+
+  /* ── Background ──────────────────────────────────────────── */
+  --bg-light:       #F0F4F5;
+  --bg-dark:        #191C26; /* portkey-gray-950 */
+
+  /* ── Semantic Colors ─────────────────────────────────────── */
+  --color-green-50:   #E6F4F0;
+  --color-green-950:  #0F251E;
+  --color-red-950:    #2F1318;
+  --color-amber-950:  #2F1B15;
+  --color-orange-75:  #FFF4E0;
+  --color-sky-75:     #EBF6FF;
+  --color-sky-950:    #112638;
+  --color-purple-50:  #09073A;
+
+  /* ── Custom Dark Panels ──────────────────────────────────── */
+  --portkey-custom-100: #16171F;
+  --portkey-custom-150: #191B24;
+  --portkey-custom-200: #313340;
+  --portkey-custom-300: #242633;
+  --portkey-custom-400: #11151C;
+
+  /* ── Spacing (commonly used) ─────────────────────────────── */
+  --space-1:  0.25rem; /* 4px  */
+  --space-2:  0.5rem;  /* 8px  */
+  --space-3:  0.75rem; /* 12px */
+  --space-4:  1rem;    /* 16px */
+  --space-5:  1.25rem; /* 20px */
+  --space-6:  1.5rem;  /* 24px */
+  --space-8:  2rem;    /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+
+  /* ── Radii ───────────────────────────────────────────────── */
+  --radius-sm:   0.125rem; /* 2px  — rounded-sm  */
+  --radius:      0.25rem;  /* 4px  — rounded (inputs, buttons) */
+  --radius-md:   0.375rem; /* 6px  — rounded-md (dropdowns, cards, editor) */
+  --radius-lg:   0.5rem;   /* 8px  — rounded-lg (drawers, panels) */
+  --radius-full: 9999px;   /* pill shapes (theme toggle, badges) */
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow-sm:    0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow-2xl:   0 25px 50px -12px rgba(0,0,0,0.25);
+  --shadow-3xl:   0px 25px 100px -12px rgba(0,0,0,0.25);
+  --shadow-drawer: #00000075 1px 1px 100px;
+
+  /* ── Transitions ─────────────────────────────────────────── */
+  --transition-default: 150ms ease-in-out;
+}
+
+
+/* ============================================================
+ *  BASE STYLES
+ * ============================================================ */
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-light);
+  color: #1F2937; /* gray-800 */
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body,
+body.dark {
+  background: var(--bg-dark);
+  color: #D1D5DB; /* gray-300 */
+}
+
+
+/* ============================================================
+ *  COMPONENT PATTERNS
+ * ============================================================ */
+
+/* ── Buttons ───────────────────────────────────────────────── */
+/*
+ * Primary (brand):
+ *   bg: cyan-800 (#155E75) → hover: cyan-700 (#0E7490)
+ *   text: white
+ *   rounded, shadow-sm, text-sm, font-normal
+ *   transition 150ms ease-in-out
+ *
+ * Accent fill:
+ *   bg: accent (#0891B2) → hover: #0E7490
+ *
+ * Outline:
+ *   border: gray-300 / dark:gray-600
+ *   bg: transparent → hover: gray-50 / dark:gray-700
+ *
+ * Ghost:
+ *   bg: transparent → hover: gray-100 / dark:portkey-gray-825
+ *
+ * Danger:
+ *   bg: #DC2626 → hover: #EF4444
+ *
+ * Common: h-8, px-3 or px-6, text-sm, rounded or rounded-md
+ */
+
+.btn-portkey-primary {
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: #fff;
+  background: #155E75;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background var(--transition-default);
+}
+.btn-portkey-primary:hover { background: #0E7490; }
+
+.btn-portkey-accent {
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: #fff;
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background var(--transition-default);
+}
+.btn-portkey-accent:hover { background: var(--color-accent-hover); }
+
+.btn-portkey-outline {
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: #374151;
+  background: transparent;
+  border: 1px solid #D1D5DB;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition-default);
+}
+.btn-portkey-outline:hover { background: #F9FAFB; }
+
+.dark .btn-portkey-outline {
+  color: #9CA3AF;
+  border-color: #4B5563;
+}
+.dark .btn-portkey-outline:hover { background: #374151; }
+
+.btn-portkey-ghost {
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: #374151;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-default);
+}
+.btn-portkey-ghost:hover { background: #F3F4F6; }
+.dark .btn-portkey-ghost { color: #9CA3AF; }
+.dark .btn-portkey-ghost:hover { background: var(--portkey-gray-825); }
+
+.btn-portkey-danger {
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: #fff;
+  background: #DC2626;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition-default);
+}
+.btn-portkey-danger:hover { background: #EF4444; }
+
+
+/* ── Inputs ────────────────────────────────────────────────── */
+/*
+ * h-8, pl-3, rounded, border gray-300 / dark:gray-700
+ * focus: border cyan-600 (#0891B2)
+ * text-sm, bg-transparent
+ * placeholder: gray-500 (#6B7280), 12px, weight 500
+ */
+
+.input-portkey {
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  color: #1F2937;
+  background: transparent;
+  border: 1px solid #D1D5DB;
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color var(--transition-default);
+}
+.input-portkey::placeholder {
+  color: #6B7280;
+  font-size: 12px;
+  font-weight: 500;
+}
+.input-portkey:focus {
+  border-color: var(--color-accent);
+}
+.input-portkey.error {
+  border-color: #F87171;
+}
+
+.dark .input-portkey {
+  color: #9CA3AF;
+  border-color: #374151;
+}
+.dark .input-portkey:focus {
+  border-color: var(--color-accent);
+}
+
+
+/* ── Dropdowns / Popovers ──────────────────────────────────── */
+/*
+ * Trigger: h-8, rounded, border gray-300/dark:gray-700, text-xs font-medium
+ * Panel: fixed z-50, shadow-2xl, rounded-md, max-h-[60vh],
+ *        bg-white / dark:portkey-gray-825, border gray-200/dark:gray-700
+ * Rows: text-xs, hover bg-portkey-light-25 / dark:gray-700
+ */
+
+.dropdown-portkey-trigger {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.25rem;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: #374151;
+  background: transparent;
+  border: 1px solid #D1D5DB;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.dark .dropdown-portkey-trigger {
+  color: #D1D5DB;
+  border-color: #374151;
+}
+
+.dropdown-portkey-panel {
+  position: fixed;
+  z-index: 50;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0 0.75rem 0.5rem;
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2xl);
+}
+.dark .dropdown-portkey-panel {
+  background: var(--portkey-gray-825);
+  border-color: #374151;
+}
+
+.dropdown-portkey-item {
+  padding: 0.5rem 0.75rem;
+  font-size: var(--text-xs);
+  color: #374151;
+  border-bottom: 1px solid #F3F4F6;
+  cursor: pointer;
+  transition: background var(--transition-default);
+}
+.dropdown-portkey-item:hover { background: var(--portkey-light-25); }
+.dropdown-portkey-item:last-child { border-bottom: none; }
+
+.dark .dropdown-portkey-item {
+  color: #D1D5DB;
+  border-bottom-color: #374151;
+}
+.dark .dropdown-portkey-item:hover { background: #374151; }
+
+
+/* ── Cards / Panels ────────────────────────────────────────── */
+.card-portkey {
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+.dark .card-portkey {
+  background: var(--portkey-gray-825);
+  border-color: #374151;
+}
+
+
+/* ── Drawer ────────────────────────────────────────────────── */
+/*
+ * Right-edge slide-in panel
+ * min-w-[700px], max-w-[80vw], z-[100]
+ * bg: gray-50 / dark:portkey-gray-825
+ * rail: rounded-l-lg, border gray-200 / dark:gray-700
+ * shadow: shadow-drawer
+ * header: text-3xl uppercase text-gray-400
+ * content: px-4 pb-4 pt-6, space-y-6
+ */
+
+.drawer-portkey {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 100;
+  min-width: 700px;
+  max-width: 80vw;
+  height: 100vh;
+  background: #F9FAFB;
+  border-left: 1px solid #E5E7EB;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  box-shadow: var(--shadow-drawer);
+  padding: 1.5rem 1rem 1rem;
+}
+.dark .drawer-portkey {
+  background: var(--portkey-gray-825);
+  border-color: #374151;
+}
+
+
+/* ── Tables ────────────────────────────────────────────────── */
+/*
+ * Row hover: bg-gray-100 / dark:portkey-900
+ * Borders: border-b gray-200 / dark:gray-700, last row no border
+ * Cell text: text-xs or text-sm, gray-700 / dark:gray-300
+ */
+
+.table-portkey tr:hover { background: #F3F4F6; }
+.dark .table-portkey tr:hover { background: var(--portkey-900); }
+.table-portkey tr { border-bottom: 1px solid #E5E7EB; }
+.dark .table-portkey tr { border-bottom-color: #374151; }
+.table-portkey tr:last-child { border-bottom: none; }
+
+
+/* ── Editor / Code ─────────────────────────────────────────── */
+/*
+ * Shell: rounded-md, border gray-300/dark:gray-700
+ * Focus ring: border-color #0891B2 (accent)
+ * Code font: DM Mono
+ */
+
+.editor-portkey {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  background: transparent;
+  border: 1px solid #D1D5DB;
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+.editor-portkey:focus-within {
+  border-color: var(--color-accent);
+}
+.dark .editor-portkey {
+  border-color: #374151;
+  color: #D1D5DB;
+}
+.dark .editor-portkey:focus-within {
+  border-color: var(--color-accent);
+}
+
+
+/* ── Toast ─────────────────────────────────────────────────── */
+/*
+ * Width: fit-content, max-width: 70vw
+ * Close button: gray-600 / dark:gray-400
+ */
+
+
+/* ── Theme Toggle (pill) ───────────────────────────────────── */
+/*
+ * Container: rounded-full, bg portkey-light-100 / dark:portkey-1100
+ * Active icon: rounded-full, shadow-md, bg-white / dark:gray-700
+ */
+
+
+/* ============================================================
+ *  UTILITY CLASSES
+ * ============================================================ */
+
+.font-mono-portkey { font-family: var(--font-mono); }
+
+.text-portkey-muted { color: #6B7280; }         /* gray-500 */
+.dark .text-portkey-muted { color: #9CA3AF; }    /* gray-400 */
+
+.text-portkey-heading { color: #111827; }        /* gray-900 */
+.dark .text-portkey-heading { color: #F3F4F6; }  /* gray-100 */
+
+.border-portkey { border-color: #E5E7EB; }         /* gray-200 */
+.dark .border-portkey { border-color: #374151; }    /* gray-700 */
+
+.bg-portkey-surface { background: #fff; }
+.dark .bg-portkey-surface { background: var(--portkey-gray-825); }
+
+.bg-portkey-page { background: var(--bg-light); }
+.dark .bg-portkey-page { background: var(--bg-dark); }
+
+.accent-portkey { color: var(--color-accent); }
+
+
+/* ============================================================
+ *  SUMMARY FOR AI TOOLS
+ * ============================================================
+ *
+ *  BRAND IDENTITY
+ *  - Accent color: Cyan #0891B2 (used on focus rings, primary actions, links)
+ *  - Dark mode: class-based (.dark on <html>)
+ *
+ *  TYPOGRAPHY
+ *  - Primary font: Inter (sans-serif)
+ *  - Mono font: DM Mono (code, technical content)
+ *  - Dense UI uses text-xs (12px); controls use text-sm (14px)
+ *
+ *  COLORS
+ *  - Light bg:  #F0F4F5 (page), #fff (surfaces), #F3F4F6 (hover)
+ *  - Dark bg:   #191C26 (page), #212833 (surfaces), #303844 (hover)
+ *  - Borders:   #E5E7EB light / #374151 dark
+ *  - Text:      #1F2937 light / #D1D5DB dark
+ *  - Muted:     #6B7280 light / #9CA3AF dark
+ *
+ *  SHAPES
+ *  - Controls (buttons, inputs): rounded (4px)
+ *  - Containers (cards, dropdowns, editors): rounded-md (6px)
+ *  - Large panels (drawers): rounded-lg (8px)
+ *  - Pill shapes (toggles, badges): rounded-full
+ *
+ *  ELEVATION
+ *  - Controls: shadow-sm
+ *  - Menus/Popovers: shadow-2xl (0 25px 50px -12px rgba(0,0,0,0.25))
+ *  - Drawer: custom deep shadow
+ *
+ *  CONTROL SIZING
+ *  - Standard height: h-8 (2rem / 32px)
+ *  - Horizontal padding: px-3 (0.75rem)
+ *
+ *  TRANSITIONS
+ *  - All interactive elements: 150ms ease-in-out
+ *
+ * ============================================================ */
